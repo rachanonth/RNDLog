@@ -1,32 +1,17 @@
 ---
-import {entries,formatDate,labels} from './writing';
-interface Props {section?: keyof typeof labels}
-const {section} = Astro.props;
-const items = (await entries()).filter(e=>!section || e.collection===section);
+import {entries,formatDate} from './writing';
+const items = await entries();
 ---
-{!section && <div class="filters flex gap-1">{[['all','ทั้งหมด'], ...Object.entries(labels)].map(([key,label])=><button data-key={key} aria-pressed={key==='all'}>{label}</button>)}</div>}
 <div class="list">
 {items.map(({collection,id,data})=>
-<a class="item" data-kind={collection} href={'/'+collection+'/'+id+'/'}>
+<a class="item" href={'/'+collection+'/'+id+'/'}>
 <span class="icon">
 <svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-{collection==='blog'?<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/>:<path d="M4 6h8M4 6v14h14v-8M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3"/>}
+<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/>
 </svg></span>
 <div><h3>{data.title}</h3><p>{data.description}</p></div>
 <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
 <span class="arrow">↗</span>
 </a>)}
-<p id="empty" hidden={items.length>0}>ยังไม่มีเรื่องในหมวดนี้</p>
+{!items.length && <p>ยังไม่มีบทความ</p>}
 </div>
-<script>
-const filters = document.querySelectorAll<HTMLButtonElement>('[data-key]');
-filters.forEach(btn=>btn.onclick=()=>{
- filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- let count=0;
- document.querySelectorAll<HTMLElement>('[data-kind]').forEach(row=>{
-   row.hidden=btn.dataset.key!=='all' && row.dataset.kind!==btn.dataset.key;
-   if(!row.hidden) count++;
- });
- document.getElementById('empty')!.hidden=count>0;
-});
-</script>

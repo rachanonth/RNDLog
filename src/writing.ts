@@ -1,5 +1,4 @@
 import { getCollection } from "astro:content";
-export const labels = { blog: "บทความ", notes: "บันทึกสั้น" };
 export const formatDate = (date: Date) =>
   date.toLocaleDateString("th-TH", {
     day: "numeric",
@@ -8,10 +7,7 @@ export const formatDate = (date: Date) =>
     timeZone: "Asia/Bangkok",
   });
 export async function entries() {
-  const all = [
-    ...(await getCollection("blog")),
-    ...(await getCollection("notes")),
-  ];
+  const all = await getCollection("blog");
   return all
     .filter((e) => !e.data.draft)
     .sort((a, b) => +b.data.date - +a.data.date);

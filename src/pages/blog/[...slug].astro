@@ -1,16 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro';
-import {entries,formatDate,labels} from '../../writing';
+import {entries,formatDate} from '../../writing';
 import {render} from 'astro:content';
 export async function getStaticPaths(){
- return (await entries()).map(entry=>({params:{section:entry.collection,slug:entry.id},props:{entry}}));
+ return (await entries()).map(entry=>({params:{slug:entry.id},props:{entry}}));
 }
 const {entry} = Astro.props;
 const {Content} = await render(entry);
 ---
 <Site {...entry.data}>
 <article class="prose prose-lg mx-auto">
-<a href={'/'+entry.collection+'/'}>← {labels[entry.collection]}</a> · {formatDate(entry.data.date)}
+<a href={'/'+entry.collection+'/'}>← บทความ</a> · {formatDate(entry.data.date)}
 <h1>{entry.data.title}</h1>
 <Content/>
 </article>

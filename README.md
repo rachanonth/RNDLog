@@ -5,7 +5,7 @@
 ## เริ่มเขียน
 
 1. รัน `npm ci` ครั้งแรก แล้วเปิด `npm run dev`
-2. สร้างไฟล์ `src/content/blog/my-post.md` สำหรับบทความ หรือ `src/content/notes/my-note.md` สำหรับบันทึกสั้น ชื่อไฟล์จะเป็นส่วนท้ายของ URL
+2. สร้างไฟล์ `src/content/blog/my-post.md` สำหรับบทความ ชื่อไฟล์จะเป็นส่วนท้ายของ URL
 3. เริ่มต้นด้วยข้อมูลต่อไปนี้ แล้วแก้วันที่ให้ตรงกับวันที่เผยแพร่
 
 ```markdown
@@ -28,6 +28,6 @@ draft: true
 - `npm run check` ตรวจโค้ด
 - `npm run build` สร้างเว็บใน dist รวม /feed.xml และ /sitemap-index.xml
 - `npm run preview` เปิดผล build
-- ก่อนเผยแพร่ ตรวจบทความตัวอย่างทั้งสองและข้อความแนะนำตัวใน src/pages แล้วตั้งค่า Vercel ให้ใช้ Astro, npm run build และ dist แทนการตั้งค่า Next.js เดิม
+- ก่อนเผยแพร่ ตรวจบทความตัวอย่างและข้อความแนะนำตัวใน src/pages แล้วตั้งค่า Vercel ให้ใช้ Astro, npm run build และ dist แทนการตั้งค่า Next.js เดิม
 
 โค้ด Next.js เดิมอยู่ที่ branch [archive/nextjs](https://github.com/rachanonth/RNDLog/tree/archive/nextjs) ซึ่งเก็บเฉพาะไฟล์ใน Git ข้อมูล PostgreSQL และ Vercel Blob แยกอยู่ภายนอก

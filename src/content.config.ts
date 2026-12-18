@@ -13,4 +13,4 @@ function writing(folder: string) {
     }),
   });
 }
-export const collections = { blog: writing("blog"), notes: writing("notes") };
+export const collections = { blog: writing("blog") };

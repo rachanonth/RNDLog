@@ -114,7 +114,6 @@ header button:hover {
 }
 .latest {
   display: grid;
-  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 22px;
 }
@@ -122,24 +121,11 @@ h2 {
   font-size: 30px;
   font-weight: 600;
 }
-.filters button {
-  padding: 6px 17px;
-  border-radius: 30px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.filters button:hover {
-  background: var(--pill);
-}
-.filters button[aria-pressed="true"] {
-  background: var(--green);
-  color: var(--bg);
-}
 .list {
   grid-column: 1/-1;
   border-top: 1px solid var(--line);
 }
-.item:not([hidden]) {
+.item {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
@@ -152,10 +138,6 @@ h2 {
   border-radius: 16px;
   color: var(--green);
   background: var(--pill);
-}
-[data-kind="notes"] .icon {
-  color: var(--orange);
-  background: var(--warm);
 }
 h3 {
   font-size: 21px;
@@ -249,11 +231,7 @@ article.prose p {
   h2 {
     font-size: 23px;
   }
-  .filters button {
-    font-size: 14px;
-    padding: 5px 10px;
-  }
-  .item:not([hidden]) {
+  .item {
     grid-template-columns: auto 1fr;
     gap: 5px 12px;
     padding: 20px 0;
@@ -281,9 +259,6 @@ article.prose p {
   }
 }
 @media (max-width: 375px) {
-  .filters {
-    grid-column: 1/-1;
-  }
   nav {
     font-size: 14px;
   }

@@ -5,7 +5,7 @@ export const GET: APIRoute = async ({ site }) =>
   rss({
     site: site!,
     title: "Rachanont",
-    description: "บทความและบันทึกสั้นของ Rachanont",
+    description: "บทความของ Rachanont",
     items: (await entries()).map(({ collection, id, data }) => ({
       title: data.title,
       description: data.description,

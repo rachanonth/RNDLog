@@ -1,8 +1,8 @@
 ---
 import '../styles/site.css';
 interface Props {title: string; description?: string}
-const {title, description = 'บล็อกส่วนตัวของ Rachanont รวมบทความ บันทึกสั้น และโปรเจกต์ที่กำลังทำ'} = Astro.props;
-const nav = [['','หน้าแรก'],['blog','บทความ'],['notes','บันทึกสั้น'],['projects','โปรเจกต์'],['about','เกี่ยวกับ']];
+const {title, description = 'บล็อกส่วนตัวของ Rachanont รวมบทความเรื่องเทคโนโลยีและสิ่งที่ได้เรียนรู้'} = Astro.props;
+const nav = [['','หน้าแรก'],['blog','บทความ'],['about','เกี่ยวกับ']];
 const page = Astro.url.pathname.split('/')[1];
 const full = page ? title + ' · Rachanont' : 'Rachanont · บล็อกส่วนตัว';
 const url = new URL(Astro.url.pathname, Astro.site);
