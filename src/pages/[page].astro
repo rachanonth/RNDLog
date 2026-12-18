@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+export function getStaticPaths(){
+ return Object.entries({
+ about:['เกี่ยวกับผม','สวัสดีครับ ผม Rachanont ผมใช้พื้นที่นี้จดเรื่องที่ได้เรียนรู้จากการลองทำโปรเจกต์ต่าง ๆ ทั้งเรื่องที่เล่าจบในย่อหน้าเดียวและเรื่องที่ต้องใช้เวลาค่อย ๆ เรียบเรียง','ตอนนี้ทำอะไรอยู่','/now/'],
+ now:['ตอนนี้','กำลังเปิด rachanont.com ขึ้นมาใหม่ เริ่มเขียนจากหน้าเปล่า และลองใช้ Markdown เก็บทั้งบทความกับบันทึกสั้น ๆ','เครื่องมือที่ใช้','/uses/'],
+ uses:['เครื่องมือที่ใช้','ผมเขียนบล็อกด้วย Markdown เก็บไฟล์ไว้ใน Git แล้วใช้ Astro สร้างหน้าเว็บ ส่วนหน้าตาเว็บใช้ Tailwind CSS กับฟอนต์ IBM Plex Sans Thai และ Space Grotesk','ดูโปรเจกต์','/projects/'],
+ projects:['โปรเจกต์','RNDLog คือโปรเจกต์เบื้องหลัง rachanont.com ผมกำลังทำให้การเพิ่มบทความใหม่ง่ายพอ ๆ กับการสร้างไฟล์ข้อความหนึ่งไฟล์','ดู RNDLog บน GitHub','https://github.com/rachanonth/RNDLog']
+ }).map(([page,[title,body,label,url]])=>({params:{page},props:{title,body,label,url}}));
+}
+const {title,body,label,url} = Astro.props;
+---
+<Site title={title} description={body}><article class="prose prose-lg mx-auto"><h1>{title}</h1><p>{body}</p><a href={url}>{label} →</a></article></Site>

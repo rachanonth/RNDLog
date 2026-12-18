@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import List from '../List.astro';
+import Landscape from '../Landscape.astro';
+---
+<Site title="หน้าแรก">
+<section class="hero">
+<div>
+<h1>สวัสดีครับ<span> ✳</span></h1>
+<p>ผม <strong>Rachanont</strong> ที่นี่คือบล็อกส่วนตัวของผม<br/>เขียนเรื่องเทคโนโลยี การทำโปรเจกต์<br/>และสิ่งที่ได้เรียนรู้ระหว่างทาง</p>
+<a class="link" href="/about/">รู้จักผมมากขึ้น <span>→</span></a>
+</div>
+<Landscape/>
+</section>
+<section class="latest">
+<h2>เขียนล่าสุด</h2>
+<List/>
+</section>
+</Site>

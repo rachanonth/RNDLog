@@ -1,0 +1,60 @@
+---
+import '../styles/site.css';
+interface Props {title: string; description?: string}
+const {title, description = 'บล็อกส่วนตัวของ Rachanont รวมบทความ บันทึกสั้น และโปรเจกต์ที่กำลังทำ'} = Astro.props;
+const nav = [['','หน้าแรก'],['blog','บทความ'],['notes','บันทึกสั้น'],['projects','โปรเจกต์'],['about','เกี่ยวกับ']];
+const page = Astro.url.pathname.split('/')[1];
+const full = page ? title + ' · Rachanont' : 'Rachanont · บล็อกส่วนตัว';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{full}</title>
+<meta name="description" content={description}/>
+<meta property="og:title" content={full}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={url}/>
+<meta property="og:type" content={Astro.params.slug ? 'article':'website'}/>
+<link rel="canonical" href={url}/>
+<link rel="icon" href="/favicon.svg"/>
+<link rel="alternate" type="application/rss+xml" title="Rachanont" href="/feed.xml"/>
+<script is:inline>
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  try { dark = (localStorage.theme ?? (dark ? 'dark':'light')) === 'dark' } catch {}
+  document.documentElement.classList.toggle('dark',dark)
+</script>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="wrap flex items-center flex-wrap">
+  <a href="/" class="brand flex items-center gap-2"><img width="39" height="36" src="/favicon.svg" alt=""/>Rachanont</a>
+  <nav class="flex" aria-label="เมนูหลัก">
+    {nav.map(([path,label])=><a href={path ? '/'+path+'/' : '/'} aria-current={page===path?'page':undefined}>{label}</a>)}
+  </nav>
+  <button aria-label="สลับโหมดมืด" title="สลับโหมดมืด">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
+<main class="wrap grow"><slot/></main>
+<footer class="wrap flex flex-wrap justify-between gap-4">
+<span>© {new Date().getFullYear()} Rachanont</span>
+<div class="flex gap-5"><a href="/now/">ตอนนี้</a><a href="/uses/">เครื่องมือ</a><a href="https://github.com/rachanonth">GitHub ↗</a><a href="/feed.xml">RSS</a></div>
+</footer>
+<script>
+ const button = document.querySelector('header button')!;
+ const root = document.documentElement;
+ const sync = () => button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+ sync();
+ button.addEventListener('click',()=>{
+   const dark = root.classList.toggle('dark');
+   sync();
+   try {localStorage.theme = dark ? 'dark':'light'} catch {}
+ });
+</script>
+</body>
+</html>

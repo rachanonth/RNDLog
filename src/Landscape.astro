@@ -1,0 +1,42 @@
+---
+let seed=38;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const trees=Array.from({length:125},(_,i)=>{
+ const left=i%2===0;
+ const x=left?30+rand()*192:360+rand()*174;
+ const edge=Math.abs(290-x)/260;
+ const y=284-47*edge+rand()*26;
+ const h=(8+rand()*44)*edge;
+ return {x,y,h};
+});
+---
+<svg class="land" viewBox="0 0 560 340" aria-hidden="true">
+<defs>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".13" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+<path id="pine" d="M0 0 -5 23 -2 21 -10 43 -5 40 -15 64 -8 61 -19 84 -11 80 -20 94 -2 90 -2 100 2 100 2 90 19 95 11 79 18 83 7 59 14 64 5 38 10 42 2 18 5 21Z"/>
+<clipPath id="scene"><path d="M12 228Q18 80 231 18T547 193L530 277Q370 339 105 297Z"/></clipPath>
+</defs>
+<circle cx="368" cy="105" r="58" fill="#f3925d"/>
+<g fill="#e7d7b8" opacity=".66"><path d="M62 108q16-8 33-7 20-24 38-9 14-4 24 7l44 8ZM396 84l32-7q21-28 39-4 16-2 22 7l26 4Z"/></g>
+<g clip-path="url(#scene)">
+<g filter="url(#rough)">
+<path fill="#b9cabc" d="M12 210 111 141 152 167 223 130 300 168 377 117 390 127 414 114 540 220V310H12Z"/>
+<path fill="#75a399" d="m26 231 112-69 23 3 88-94 15 20 10-2 54 64 17 4 90 83Z"/>
+<path fill="#f7efdb" d="m181 145 68-74 15 20 10-2 39 48-43-30 9 21-29-24-19 33 4-24-28 28 10-23Z"/>
+<path fill="#477e74" d="m249 72-7 34-34 64 21-19-32 56 88 40-245 9 107-77 35-22Z" opacity=".73"/>
+<path fill="#43796d" d="M555 143 490 163 466 156 410 185 374 188 255 248 196 273H550Z"/>
+<path fill="#295f55" d="M0 155 64 177 111 180 203 224 252 228 314 255 0 286Z"/>
+<path fill="#a8cbc0" d="M0 244H555V330H0Z"/>
+{Array.from({length:40},()=> <rect x={120+rand()*290} y={247+rand()*60} width={rand()*75} height="1.8" fill="#faf3dc" opacity=".75"/>)}
+<path fill="#347063" d="M550 202 440 233 347 251 294 256 540 264Z"/>
+{trees.map(({x,y,h})=><use href="#pine" transform={`translate(${x} ${y-h}) scale(${h/100})`} fill={y<255?'#21594e':'#133f39'}/>)}
+<path fill="#163f38" d="M0 223 151 269 234 286 166 291 271 314H0ZM550 223 410 269 324 285 396 291 306 317H550Z"/>
+</g>
+<g fill="#103e35">
+{[[69,138,135],[109,185,99],[49,184,88],[133,212,74],[480,112,166],[445,171,115],[509,162,117],[415,212,80]].map(([x,y,h])=><use href="#pine" transform={`translate(${x} ${y}) scale(${h/100})`}/>)}
+</g>
+<rect width="560" height="340" filter="url(#paper)" opacity=".28" style="mix-blend-mode:multiply"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M142 57q7 0 12 6 4-9 14-11M181 36q6 0 10 5 3-7 11-8M184 72q5-1 9 4 2-6 9-7"/></g>
+</svg>
