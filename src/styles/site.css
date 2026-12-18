@@ -127,7 +127,7 @@ h2 {
 }
 .item {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 22px;
   padding: 26px 0;
@@ -146,15 +146,8 @@ h3 {
 }
 .item p,
 time,
-footer,
-.arrow {
+footer {
   color: var(--muted);
-}
-.arrow {
-  font-size: 21px;
-}
-.item:hover .arrow {
-  transform: translate(2px, -2px);
 }
 footer {
   padding: 32px 0;
@@ -232,7 +225,6 @@ article.prose p {
     font-size: 23px;
   }
   .item {
-    grid-template-columns: auto 1fr;
     gap: 5px 12px;
     padding: 20px 0;
   }
@@ -246,9 +238,6 @@ article.prose p {
   }
   h3 {
     font-size: 18px;
-  }
-  .arrow {
-    display: none;
   }
   article.prose {
     margin-top: 36px;
