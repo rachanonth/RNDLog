@@ -1,4 +1,5 @@
 ---
+import {adClient, adSlot} from '../../adsense';
 import Site from '../../layouts/Site.astro';
 import {entries,formatDate} from '../../writing';
 import {render} from 'astro:content';
@@ -14,4 +15,19 @@ const {Content} = await render(entry);
 <h1>{entry.data.title}</h1>
 <Content/>
 </article>
+{adClient && adSlot && (
+  <aside aria-label="โฆษณา" class="mx-auto mt-12 max-w-3xl">
+    <script is:inline async crossorigin="anonymous"
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`}></script>
+    <ins class="adsbygoogle" style="display:block"
+      data-ad-client={adClient} data-ad-slot={adSlot}
+      data-ad-format="horizontal" data-full-width-responsive="false"></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}
 </Site>
+<style>
+  aside:has(ins[data-ad-status="unfilled"]) { display: none; }
+</style>

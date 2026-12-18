@@ -31,3 +31,9 @@ draft: true
 - ก่อนเผยแพร่ ตรวจบทความตัวอย่างและข้อความแนะนำตัวใน src/pages แล้วตั้งค่า Vercel ให้ใช้ Astro, npm run build และ dist แทนการตั้งค่า Next.js เดิม
 
 โค้ด Next.js เดิมอยู่ที่ branch [archive/nextjs](https://github.com/rachanonth/RNDLog/tree/archive/nextjs) ซึ่งเก็บเฉพาะไฟล์ใน Git ข้อมูล PostgreSQL และ Vercel Blob แยกอยู่ภายนอก
+
+## Google AdSense
+
+กำหนดรหัสสาธารณะของบัญชีและหน่วย Rachanont.com - Article footer ใน `src/adsense.ts` ระบบสร้าง meta tag และ `/ads.txt` จากรหัสบัญชี และวางโฆษณาหนึ่งจุดท้ายบทความ ปิดโฆษณาในโหมด dev และ Vercel Preview
+
+ปิด Auto ads สำหรับ rachanont.com ใน AdSense เพื่อคงตำแหน่งเดียว หากต้องการพักโฆษณา ให้ตั้ง `adSlot` เป็น `undefined` แล้วเผยแพร่ใหม่
