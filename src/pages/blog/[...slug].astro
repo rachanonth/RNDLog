@@ -11,9 +11,12 @@ const {Content} = await render(entry);
 ---
 <Site {...entry.data}>
 <article class="prose prose-lg mx-auto">
-<a href={'/'+entry.collection+'/'}>← บทความ</a> · {formatDate(entry.data.date)}
+<a href={'/'+entry.collection+'/'}>← บทความ</a>
 <h1>{entry.data.title}</h1>
 <Content/>
+<time class="block mt-8 text-sm" datetime={entry.data.date.toISOString()}>
+  เผยแพร่เมื่อ {formatDate(entry.data.date)}
+</time>
 </article>
 {adClient && adSlot && (
   <aside aria-label="โฆษณา" class="mx-auto mt-12 max-w-3xl">

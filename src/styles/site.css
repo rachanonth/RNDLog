@@ -127,7 +127,7 @@ h2 {
 }
 .item {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 22px;
   padding: 26px 0;
@@ -241,12 +241,8 @@ article.prose p {
     align-self: start;
     border-radius: 12px;
   }
-  .item p,
-  time {
+  .item p {
     font-size: 14px;
-  }
-  time {
-    grid-column: 2;
   }
   h3 {
     font-size: 18px;
