@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+const body = 'สวัสดีครับ ผม Rachanont ผมใช้พื้นที่นี้จดเรื่องที่ได้เรียนรู้จากการลองทำโปรเจกต์ต่าง ๆ ทั้งเรื่องที่เล่าจบในย่อหน้าเดียวและเรื่องที่ต้องใช้เวลาค่อย ๆ เรียบเรียง';
+---
+<Site title="เกี่ยวกับผม" description={body}>
+  <article class="prose prose-lg mx-auto">
+    <h1>เกี่ยวกับผม</h1>
+    <p>{body}</p>
+  </article>
+</Site>

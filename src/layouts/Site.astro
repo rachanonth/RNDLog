@@ -45,7 +45,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <main class="wrap grow"><slot/></main>
 <footer class="wrap flex flex-wrap justify-between gap-4">
 <span>© {new Date().getFullYear()} Rachanont</span>
-<div class="flex gap-5"><a href="/now/">ตอนนี้</a><a href="/uses/">เครื่องมือ</a><a href="https://github.com/rachanonth">GitHub ↗</a><a href="/feed.xml">RSS</a></div>
+<a href="/feed.xml">RSS</a>
 </footer>
 <script>
  const button = document.querySelector('header button')!;
