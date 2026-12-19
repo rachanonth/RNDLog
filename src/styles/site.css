@@ -82,7 +82,7 @@ header button:hover {
   justify-content: space-between;
   padding: 54px 0 52px;
 }
-.land {
+.legal-notes {
   width: 55%;
   overflow: visible;
 }
@@ -189,7 +189,7 @@ article.prose p {
   .hero p {
     font-size: 17px;
   }
-  .land {
+  .legal-notes {
     width: 50%;
   }
 }
@@ -210,7 +210,7 @@ article.prose p {
     align-items: start;
     padding: 36px 0 25px;
   }
-  .land {
+  .legal-notes {
     width: 100%;
     max-width: 435px;
     align-self: center;
