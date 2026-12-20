@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://rachanont.com/sitemap-index.xml
+Sitemap: https://www.rachanont.com/sitemap-index.xml
